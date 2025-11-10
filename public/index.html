@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHub India - Find Your Dream Job</title>
+    <link rel="stylesheet" href="job.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h1><i class="fas fa-briefcase"></i> JobHub India</h1>
+        </div>
+        <nav class="nav">
+    
+            <a href="post.html" class="nav-link active"><i class="fas fa-plus-circle"></i> Post a Job</a>
+            <a href="sign up.html"><i class="fas fa-user-plus"></i> Sign up</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-bg">
+                <div class="hero-overlay"></div>
+            </div>
+            
+            <div class="hero-content" data-aos="fade-up">
+                <h2>Find Your Dream Job in India</h2>
+                <p>Search through thousands of full-time or part-time jobs in leading Indian companies.</p>
+            </div>
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </section>
+
+        <section class="featured-companies" data-aos="fade-up">
+            <h3>Featured Indian Companies</h3>
+            <div class="company-logos">
+                <div class="logo-container">
+                    <img src="https://picsum.photos/seed/tcs/150/60.jpg" alt="Tata Consultancy Services">
+                    <span>TCS</span>
+                     <a href="https://www.tcs.com/"><i class="fas fa-user-plus"></i></a>
+                </div>
+                <div class="logo-container">
+                    <img src="https://picsum.photos/seed/infosys/150/60.jpg" alt="Infosys">
+                    <span>Infosys</span>
+                     <a href="https://www.infosys.com/"><i class="fas fa-user-plus"></i></a>
+                </div>
+                <div class="logo-container">
+                    <img src="https://picsum.photos/seed/wipro/150/60.jpg" alt="Wipro">
+                    <span>Wipro</span>
+                     <a href="https://www.wipro.com/"><i class="fas fa-user-plus"></i></a>
+                </div>
+                <div class="logo-container">
+                    <img src="https://picsum.photos/seed/hcl/150/60.jpg" alt="HCL">
+                    <span>HCL</span>
+                     <a href="https://www.hcltech.com/"><i class="fas fa-user-plus"></i></a>
+                </div>
+                <div class="logo-container">
+                    <img src="https://picsum.photos/seed/reliance/150/60.jpg" alt="Reliance">
+                    <span>Reliance</span>
+                     <a href="https://www.reliance.com/"><i class="fas fa-user-plus"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <aside class="filters" data-aos="fade-right">
+                <h3><i class="fas fa-filter"></i> Filter Jobs</h3>
+                <div class="filter-group">
+                    <h4><i class="fas fa-briefcase"></i> Job Type</h4>
+                    <label><input type="checkbox" name="type" value="Full-time"> Full-time</label>
+                    <label><input type="checkbox" name="type" value="Part-time"> Part-time</label>
+                    <label><input type="checkbox" name="type" value="Contract"> Contract</label>
+                    <label><input type="checkbox" name="type" value="Remote"> Remote</label>
+                </div>
+                <div class="filter-group">
+                    <h4><i class="fas fa-code-branch"></i> Engineering Branches</h4>
+                    <label><input type="checkbox" name="branch" value="CSE"> Computer Science</label>
+                    <label><input type="checkbox" name="branch" value="CSE-AI"> CSE - AI & ML</label>
+                    <label><input type="checkbox" name="branch" value="ECE"> Electronics & Communication</label>
+                    <label><input type="checkbox" name="branch" value="EEE"> Electrical & Electronics</label>
+                    <label><input type="checkbox" name="branch" value="MECH"> Mechanical</label>
+                    <label><input type="checkbox" name="branch" value="CIVIL"> Civil</label>
+                    <label><input type="checkbox" name="branch" value="IT"> Information Technology</label>
+                </div>
+                <div class="filter-group">
+                    <h4><i class="fas fa-rupee-sign"></i> Salary Range (per year)</h4>
+                    <input type="range" min="300000" max="5000000" step="100000" value="1500000" class="salary-range" id="salaryRange">
+                    <div class="range-values">
+                        <span>₹3L</span>
+                        <span class="current-value">₹15L</span>
+                        <span>₹50L+</span>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <h4><i class="fas fa-map-marker-alt"></i> Location</h4>
+                    <select id="locationFilter" class="location-select">
+                        <option value="">All Locations</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="bengaluru">Bengaluru</option>
+                        <option value="hyderabad">Hyderabad</option>
+                        <option value="chennai">Chennai</option>
+                        <option value="delhi">Delhi NCR</option>
+                        <option value="pune">Pune</option>
+                        <option value="kolkata">Kolkata</option>
+                        <option value="remote">Remote</option>
+                    </select>
+                </div>
+            </aside>
+
+            <section class="job-listings" id="jobListings">
+                <!-- Job cards will be dynamically inserted here by JavaScript -->
+            </section>
+        </div>
+    </main>
+
+    <section class="testimonials">
+        <div class="container">
+            <h3 data-aos="fade-up">Success Stories</h3>
+            <div class="testimonial-cards">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-content">
+                        <p>"JobHub India helped me find my dream job at TCS in just two weeks. The platform is intuitive and job listings are high quality."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/person1/60/60.jpg" alt="Priya Sharma">
+                        <div class="author-info">
+                            <h4>Priya Sharma</h4>
+                            <p>Software Developer at TCS</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-content">
+                        <p>"As a recruiter at Infosys, JobHub has made my job so much easier. I've found qualified candidates quickly and efficiently."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/person2/60/60.jpg" alt="Rahul Verma">
+                        <div class="author-info">
+                            <h4>Rahul Verma</h4>
+                            <p>HR Manager at Infosys</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-content">
+                        <p>"I was able to transition to a new career path thanks to opportunities I found on JobHub India. Highly recommended!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://picsum.photos/seed/person3/60/60.jpg" alt="Anjali Patel">
+                        <div class="author-info">
+                            <h4>Anjali Patel</h4>
+                            <p>UX Designer at Wipro</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-briefcase"></i> JobHub India</h3>
+                <p>Find your dream job with our comprehensive job search platform for Indian market.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Career Advice</a></li>
+                    <li><a href="#">Post a Job</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>For Job Seekers</h4>
+                <ul>
+                    <li><a href="#">Browse Jobs</a></li>
+                    <li><a href="#">Browse Companies</a></li>
+                    <li><a href="#">Career Resources</a></li>
+                    <li><a href="#">Upload Resume</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>For Employers</h4>
+                <ul>
+                    <li><a href="#">Post a Job</a></li>
+                    <li><a href="#">Browse Resumes</a></li>
+                    <li><a href="#">Employer Dashboard</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 JobHub India. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="job.js"></script>
+    
+</body>
+</html>

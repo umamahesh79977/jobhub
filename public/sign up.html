@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Create Your Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="sign up.css">
+</head>
+<body>
+    <div class="signup-container">
+        
+ <!-- Main Content -->
+        <div class="content-wrapper">
+            <!-- Left Panel - Branding -->
+            <div class="left-panel">
+                <div class="brand-content">
+                    
+                </div>
+            </div>
+
+            <!-- Right Panel - Sign Up Form -->
+            <div class="right-panel">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2>Create Account</h2>
+                        <p>Already have an account? <a href="#" class="login-link">Sign In</a></p>
+                    </div>
+
+                    <!-- Social Sign Up -->
+                    <div class="social-signup">
+                        <button class="btn-social google" onclick="handleSocialSignup('google')">
+                            <i class="fab fa-google"></i>
+                            <span>Sign up with Google</span>
+                        </button>
+                        <button class="btn-social github" onclick="handleSocialSignup('github')">
+                            <i class="fab fa-github"></i>
+                            <span>Sign up with GitHub</span>
+                        </button>
+                        <button class="btn-social linkedin" onclick="handleSocialSignup('linkedin')">
+                            <i class="fab fa-linkedin"></i>
+                            <span>Sign up with LinkedIn</span>
+                        </button>
+                    </div>
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <!-- Sign Up Form -->
+                    <form id="signupForm" class="signup-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-message"></span>
+                            <div class="input-hint">We'll never share your email with anyone else</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="username">Username *</label>
+                            <input type="text" id="username" name="username" required>
+                            <span class="error-message"></span>
+                            <div class="input-hint">Choose a unique username (3-20 characters)</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="password" name="password" required>
+                                <button type="button" class="toggle-password" onclick="togglePasswordVisibility('password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message"></span>
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="strengthFill"></div>
+                                </div>
+                                <span class="strength-text" id="strengthText">Password strength</span>
+                            </div>
+                            <div class="password-requirements">
+                                <div class="requirement" id="req-length">
+                                    <i class="fas fa-times"></i>
+                                    <span>At least 8 characters</span>
+                                </div>
+                                <div class="requirement" id="req-uppercase">
+                                    <i class="fas fa-times"></i>
+                                    <span>One uppercase letter</span>
+                                </div>
+                                <div class="requirement" id="req-lowercase">
+                                    <i class="fas fa-times"></i>
+                                    <span>One lowercase letter</span>
+                                </div>
+                                <div class="requirement" id="req-number">
+                                    <i class="fas fa-times"></i>
+                                    <span>One number</span>
+                                </div>
+                                <div class="requirement" id="req-special">
+                                    <i class="fas fa-times"></i>
+                                    <span>One special character</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password *</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                                <button type="button" class="toggle-password" onclick="togglePasswordVisibility('confirmPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="role">I am a *</label>
+                            <select id="role" name="role" required>
+                                <option value="">Select your role</option>
+                                <option value="job-seeker">Job Seeker</option>
+                                <option value="employer">Employer</option>
+                                <option value="recruiter">Recruiter</option>
+                                <option value="freelancer">Freelancer</option>
+                            </select>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <span class="checkmark"></span>
+                                <span>I agree to the <a href="#" class="link" onclick="openTerms(event)">Terms of Service</a> and <a href="#" class="link" onclick="openPrivacy(event)">Privacy Policy</a></span>
+                            </label>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <span class="checkmark"></span>
+                                <span>Send me job alerts and career tips</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <span class="btn-text">Create Account</span>
+                            <div class="btn-loader" style="display: none;">
+                                <div class="spinner"></div>
+                                <span>Creating account...</span>
+                            </div>
+                        </button>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div class="success-message" id="successMessage">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Account Created Successfully!</h3>
+                        <p>Please check your email to verify your account.</p>
+                        <button class="btn btn-primary" onclick="redirectToLogin()">Go to Login</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Verification Modal -->
+    <div id="verificationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Email Verification</h3>
+                <button class="close-btn" onclick="closeVerificationModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="verification-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <p>We've sent a verification code to your email address.</p>
+                <div class="code-inputs">
+                    <input type="text" maxlength="1" class="code-input" data-index="0">
+                    <input type="text" maxlength="1" class="code-input" data-index="1">
+                    <input type="text" maxlength="1" class="code-input" data-index="2">
+                    <input type="text" maxlength="1" class="code-input" data-index="3">
+                    <input type="text" maxlength="1" class="code-input" data-index="4">
+                    <input type="text" maxlength="1" class="code-input" data-index="5">
+                </div>
+                <div class="resend-section">
+                    <span>Didn't receive the code?</span>
+                    <button class="resend-btn" onclick="resendVerificationCode()">Resend Code</button>
+                    <span class="timer" id="resendTimer"></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeVerificationModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="verifyEmail()">Verify</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer"></div>
+
+    <script src="sign up.js"></script>
+</body>
+</html>

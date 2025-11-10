@@ -86,9 +86,12 @@ const jobsData = [
     }
 ];
 
+// Import Firebase functions
+import { getJobs } from './db.js';
+
 // Initialize application
-document.addEventListener('DOMContentLoaded', function() {
-    initializeApp();
+document.addEventListener('DOMContentLoaded', async function() {
+    await initializeApp();
 });
 
 function initializeApp() {
@@ -317,8 +320,14 @@ function updateSalaryDisplay() {
     }
 }
 
-function displayJobs(jobs) {
+async function displayJobs(filters = {}) {
     const jobListings = document.getElementById('jobListings');
+    const result = await getJobs(filters);
+    if (!result.success) {
+        console.error('Error loading jobs:', result.error);
+        return;
+    }
+    const jobs = result.data;
     
     if (!jobListings) return;
     

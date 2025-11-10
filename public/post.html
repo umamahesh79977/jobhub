@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job - JobBoard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="post.css">
+</head>
+<body>
+    <div class="job-post-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-briefcase"></i>
+                    <span>JobBoard Pro</span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-save"></i> Save Draft
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-question-circle"></i> Help
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="form-container">
+                <!-- Form Header -->
+                <div class="form-header">
+                    <h1>Post a New Job</h1>
+                    <p>Reach thousands of qualified candidates with your job listing</p>
+                    <div class="package-info">
+                        <span class="package-badge premium">Premium Plan</span>
+                        <span class="remaining-jobs">3 jobs remaining this month</span>
+                    </div>
+                </div>
+
+                <!-- Job Form -->
+                <form id="jobPostingForm" class="job-form">
+                    <!-- Basic Information Section -->
+                    <section class="form-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-info-circle"></i> Basic Information</h2>
+                            <p class="section-desc">Provide the essential details about your job opening</p>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="jobTitle">Job Title *</label>
+                                <input type="text" id="jobTitle" name="jobTitle" required 
+                                       placeholder="e.g., Senior Frontend Developer">
+                                <span class="error-message">Please enter a job title</span>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="companyName">Company Name *</label>
+                                <input type="text" id="companyName" name="companyName" required 
+                                       placeholder="e.g., TechCorp Solutions">
+                                <span class="error-message">Please enter company name</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <select id="department" name="department">
+                                    <option value="">Select Department</option>
+                                    <option value="engineering">Engineering</option>
+                                    <option value="design">Design</option>
+                                    <option value="marketing">Marketing</option>
+                                    <option value="sales">Sales</option>
+                                    <option value="hr">Human Resources</option>
+                                    <option value="finance">Finance</option>
+                                    <option value="operations">Operations</option>
+                                    <option value="product">Product</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="jobCategory">Job Category *</label>
+                                <select id="jobCategory" name="jobCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="design">Design & Creative</option>
+                                    <option value="marketing">Marketing</option>
+                                    <option value="sales">Sales</option>
+                                    <option value="finance">Finance & Accounting</option>
+                                    <option value="hr">Human Resources</option>
+                                    <option value="operations">Operations</option>
+                                    <option value="customer-service">Customer Service</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="education">Education</option>
+                                </select>
+                                <span class="error-message">Please select a category</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="employmentType">Employment Type *</label>
+                                <select id="employmentType" name="employmentType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="full-time">Full-time</option>
+                                    <option value="part-time">Part-time</option>
+                                    <option value="contract">Contract</option>
+                                    <option value="internship">Internship</option>
+                                    <option value="temporary">Temporary</option>
+                                    <option value="freelance">Freelance</option>
+                                </select>
+                                <span class="error-message">Please select employment type</span>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="location">Location *</label>
+                                <input type="text" id="location" name="location" required 
+                                       placeholder="e.g., San Francisco, CA">
+                                <span class="error-message">Please enter location</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="workType">Work Type</label>
+                                <select id="workType" name="workType">
+                                    <option value="onsite">On-site</option>
+                                    <option value="hybrid">Hybrid</option>
+                                    <option value="remote">Remote</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="experienceLevel">Experience Level *</label>
+                                <select id="experienceLevel" name="experienceLevel" required>
+                                    <option value="">Select Level</option>
+                                    <option value="entry">Entry Level (0-2 years)</option>
+                                    <option value="junior">Junior (2-4 years)</option>
+                                    <option value="mid">Mid Level (4-7 years)</option>
+                                    <option value="senior">Senior (7-10 years)</option>
+                                    <option value="lead">Lead/Principal (10+ years)</option>
+                                    <option value="executive">Executive</option>
+                                </select>
+                                <span class="error-message">Please select experience level</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="vacancies">Number of Vacancies</label>
+                                <input type="number" id="vacancies" name="vacancies" 
+                                       placeholder="e.g., 1" min="1" value="1">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deadline">Application Deadline</label>
+                            <input type="date" id="deadline" name="deadline">
+                            <small>Leave blank if there's no deadline</small>
+                        </div>
+                    </section>
+
+                    <!-- Job Description Section -->
+                    <section class="form-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-file-alt"></i> Job Description</h2>
+                            <p class="section-desc">Describe the role, responsibilities, and what makes this position exciting</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobSummary">Job Summary *</label>
+                            <textarea id="jobSummary" name="jobSummary" rows="4" required
+                                      placeholder="Provide a brief overview of the role (2-3 sentences)"></textarea>
+                            <div class="char-counter">
+                                <span id="summaryCount">0</span> / 300
+                            </div>
+                            <span class="error-message">Please provide a job summary</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobDescription">Detailed Description *</label>
+                            <textarea id="jobDescription" name="jobDescription" rows="8" required
+                                      placeholder="Describe the role, responsibilities, team structure, and what makes this position exciting..."></textarea>
+                            <div class="char-counter">
+                                <span id="descCount">0</span> / 2000
+                            </div>
+                            <span class="error-message">Please provide a detailed description</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Key Responsibilities</label>
+                            <div id="responsibilitiesList" class="dynamic-list">
+                                <div class="list-item">
+                                    <input type="text" class="responsibility-input" 
+                                           placeholder="Enter a key responsibility">
+                                    <button type="button" class="btn-remove" onclick="removeItem(this, 'responsibilities')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-add" onclick="addItem('responsibilities')">
+                                <i class="fas fa-plus"></i> Add Responsibility
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label>What We Offer</label>
+                            <div id="benefitsList" class="dynamic-list">
+                                <div class="list-item">
+                                    <input type="text" class="benefit-input" 
+                                           placeholder="e.g., Competitive salary, Health insurance">
+                                    <button type="button" class="btn-remove" onclick="removeItem(this, 'benefits')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-add" onclick="addItem('benefits')">
+                                <i class="fas fa-plus"></i> Add Benefit
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Requirements Section -->
+                    <section class="form-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-user-check"></i> Requirements & Qualifications</h2>
+                            <p class="section-desc">Specify the skills and qualifications needed for this role</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Required Skills *</label>
+                            <div class="skills-input-container">
+                                <input type="text" id="skillsInput" placeholder="Type a skill and press Enter">
+                                <div id="skillsTags" class="tags-container"></div>
+                            </div>
+                            <span class="error-message">Please add at least one skill</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="education">Education Requirements</label>
+                            <select id="education" name="education">
+                                <option value="">No specific requirement</option>
+                                <option value="high-school">High School Diploma</option>
+                                <option value="associate">Associate Degree</option>
+                                <option value="bachelor">Bachelor's Degree</option>
+                                <option value="master">Master's Degree</option>
+                                <option value="phd">PhD or Doctorate</option>
+                                <option value="certification">Professional Certification</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Required Qualifications</label>
+                            <div id="qualificationsList" class="dynamic-list">
+                                <div class="list-item">
+                                    <input type="text" class="qualification-input" 
+                                           placeholder="e.g., 5+ years of experience in React">
+                                    <button type="button" class="btn-remove" onclick="removeItem(this, 'qualifications')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-add" onclick="addItem('qualifications')">
+                                <i class="fas fa-plus"></i> Add Qualification
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Preferred Qualifications</label>
+                            <div id="preferredList" class="dynamic-list">
+                                <div class="list-item">
+                                    <input type="text" class="preferred-input" 
+                                           placeholder="e.g., Experience with TypeScript">
+                                    <button type="button" class="btn-remove" onclick="removeItem(this, 'preferred')">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-add" onclick="addItem('preferred')">
+                                <i class="fas fa-plus"></i> Add Preferred Qualification
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Compensation Section -->
+                    <section class="form-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-dollar-sign"></i> Compensation & Application</h2>
+                            <p class="section-desc">Set salary range and application preferences</p>
+                        </div>
+
+                        <div class="salary-section">
+                            <h3>Salary Range</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="minSalary">Minimum Salary</label>
+                                    <div class="input-with-addon">
+                                        <span class="addon">$</span>
+                                        <input type="number" id="minSalary" name="minSalary" 
+                                               placeholder="e.g., 80000">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="maxSalary">Maximum Salary</label>
+                                    <div class="input-with-addon">
+                                        <span class="addon">$</span>
+                                        <input type="number" id="maxSalary" name="maxSalary" 
+                                               placeholder="e.g., 120000">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="salaryPeriod">Period</label>
+                                    <select id="salaryPeriod" name="salaryPeriod">
+                                        <option value="yearly">Per Year</option>
+                                        <option value="monthly">Per Month</option>
+                                        <option value="hourly">Per Hour</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="showSalary" name="showSalary">
+                                    <span class="checkmark"></span>
+                                    Display salary range in job posting
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="application-section">
+                            <h3>Application Settings</h3>
+                            
+                            <div class="form-group">
+                                <label for="applicationEmail">Application Email *</label>
+                                <input type="email" id="applicationEmail" name="applicationEmail" required
+                                       placeholder="applications@company.com">
+                                <span class="error-message">Please enter a valid email</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="applicationUrl">Application URL</label>
+                                <input type="url" id="applicationUrl" name="applicationUrl"
+                                       placeholder="https://company.com/careers/apply">
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="companyWebsite">Company Website</label>
+                                    <input type="url" id="companyWebsite" name="companyWebsite"
+                                           placeholder="https://company.com">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="companySize">Company Size</label>
+                                    <select id="companySize" name="companySize">
+                                        <option value="">Select Size</option>
+                                        <option value="1-10">1-10 employees</option>
+                                        <option value="11-50">11-50 employees</option>
+                                        <option value="51-200">51-200 employees</option>
+                                        <option value="201-500">201-500 employees</option>
+                                        <option value="501-1000">501-1000 employees</option>
+                                        <option value="1000+">1000+ employees</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="companyLogo">Company Logo</label>
+                                <div class="file-upload">
+                                    <input type="file" id="companyLogo" name="companyLogo" 
+                                           accept="image/*" onchange="handleFileUpload(this)">
+                                    <label for="companyLogo" class="file-upload-label">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>Click to upload or drag and drop</span>
+                                        <small>PNG, JPG, GIF up to 10MB</small>
+                                    </label>
+                                    <div id="logoPreview" class="file-preview"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="featured" name="featured">
+                                    <span class="checkmark"></span>
+                                    Feature this job posting (+$50)
+                                </label>
+                            </div>
+
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="urgent" name="urgent">
+                                    <span class="checkmark"></span>
+                                    Mark as urgent hiring (+$25)
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="saveDraft()">
+                            <i class="fas fa-save"></i> Save Draft
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="previewJob()">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-check"></i> Post Job
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Job Preview</h2>
+                <button class="btn-close" onclick="closePreview()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="previewContent">
+                <!-- Preview content will be generated here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closePreview()">Edit</button>
+                <button class="btn btn-primary" onclick="confirmPost()">
+                    <i class="fas fa-check"></i> Confirm & Post
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Job Posted Successfully!</h2>
+            <p>Your job has been posted and is now live on the platform.</p>
+            <div class="job-details">
+                <div class="detail-item">
+                    <span class="label">Job ID:</span>
+                    <span class="value" id="jobId">JOB-2024-001</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Posted Date:</span>
+                    <span class="value" id="postedDate">December 15, 2024</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Status:</span>
+                    <span class="value status-active">Active</span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="viewJob()">
+                    <i class="fas fa-eye"></i> View Job
+                </button>
+                <button class="btn btn-primary" onclick="postAnother()">
+                    <i class="fas fa-plus"></i> Post Another Job
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <script src="post.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "jobs": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "users": {
+      "$uid": {
+        ".read": "$uid === auth.uid",
+        ".write": "$uid === auth.uid"
+      }
+    },
+    "companies": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "contactSubmissions": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('isAdmin').val() === true",
+      ".write": true
+    }
+  }
+}
